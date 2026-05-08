@@ -38,14 +38,29 @@ def count_words(text: str, top_n: int = 5) -> dict:
         
     return dict(Counter(filtered_words).most_common(top_n))
 
+import sys
+
+def save_to_file(results: dict, filepath: str = "analysis_result.txt"):
+    """Сохраняет топ-слов в текстовый файл"""
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write("Результаты частотного анализа\n")
+        f.write("=" * 35 + "\n")
+        for word, count in results.items():
+            f.write(f"{word:<15} → {count} раз\n")
+    print(f"Отчёт сохранён в {filepath}")
+
+
 if __name__ == "__main__":
-    sample_text = (
-        "Git это система контроля версий. Git помогает командам работать вместе. "
-        "Это важно, потому что это позволяет отслеживать изменения в коде. "
-        "Система Git очень популярна среди разработчиков."
-    )
-    print("=== Анализ текста без стоп-слов ===")
-    result = count_words(sample_text)
+    # Принимаем количество слов из аргумента или используем 5 по умолчанию
+    top_n = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+    
+    text = "Git это система контроля версий. Git помогает командам работать вместе..."
+    result = count_words(text, top_n=top_n)
+   
+    print(f"Топ-{top_n} слов:")
     for word, count in result.items():
-        print(f"{word}: {count}")
+        print(f"  {word}: {count}")
+        
+    # Вызываем новую функцию сохранения
+    save_to_file(result)
 
